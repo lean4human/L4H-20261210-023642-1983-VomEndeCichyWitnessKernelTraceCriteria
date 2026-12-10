@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A zero factor yields an empty product index and zero trace for every matrix product, making the strict detection inequality impossible. Either ordering is included.",
+      "clause": "domain",
+      "conclusion": "One instance of the biconditional is asserted for each W satisfying the guard. This is the proposition meant by asking whether the criteria always agree.",
+      "definitions": "Indices in Fin m × Fin n give the ordered product basis of the bipartite space. A square matrix with this row and column type is an operator on that space.",
+      "dependencies": "This clause depends on the standard finite complex matrix model and the local witness and criterion predicates, with their own exact anchors in this review.",
+      "hypotheses": "The paper and README apply the question to entanglement witnesses. The universal target guards the equivalence with IsWitness W at each pair of dimensions.",
+      "nonvacuity": "There exist two-qubit witnesses in the quantified domain. The source uses the flip as a witness, and the fixed upstream theorem uses a two-qubit witness.",
+      "quantifiers": "The opening “For every” binds both finite factor dimensions and every complex matrix W acting on their tensor product, as the three universal Lean binders do.",
+      "scope_and_credit": "The question is by Frederik vom Ende and Simon Cichy in arXiv:2505.15615v2, § IV, p. 12. The quantification follows Theorem 2 and Corollary 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero factor vector gives zero expectation and satisfies the weak inequality. Equality is also allowed for nonzero product vectors.",
+      "clause": "block-positivity",
+      "conclusion": "The inequality holds on each product vector. In finite dimension this also entails Hermiticity since product rank-one projectors span the Hermitian operators over the reals.",
+      "definitions": "Multiplying coordinates x p.1 and y p.2 gives x ⊗ y. The conjugated dot product with W applied to the same vector is the expectation.",
+      "dependencies": "The target uses Mathlib ComplexOrder, pointwise conjugation and the matrix-vector dot product to implement the product-vector quadratic form.",
+      "hypotheses": "Block positivity is the first part of the witness guard and uses the complex order to require a real, nonnegative expectation.",
+      "nonvacuity": "Product tests are substantive even in two qubits. The flip has nonnegative product expectations and may have a negative expectation on an entangled vector.",
+      "quantifiers": "The condition tests every pair of complex vectors x and y from their respective factors, including the zero vectors and arbitrary scalings.",
+      "scope_and_credit": "This matches the definition of block positivity in the paper, § II B, p. 3, local text lines 187–194, used for both criteria.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero σ cannot give a strict inequality. A zero-dimensional factor gives an empty matrix trace and therefore precludes the witness guard entirely.",
+      "clause": "strict-detection",
+      "conclusion": "A witness detects at least one positive semidefinite operator by a strictly negative pairing. The guard uses precisely the source witness definition.",
+      "definitions": "Matrix.PosSemidef is positive semidefiniteness, and (W * σ).trace is the trace pairing in the ordinary matrix product order.",
+      "dependencies": "Mathlib provides positive semidefinite matrices, matrix multiplication, trace and strict comparison in the complex order for the negative pairing.",
+      "hypotheses": "The detection conjunct requires positive semidefiniteness and strictly negative trace pairing in addition to the separately audited block positivity conjunct.",
+      "nonvacuity": "The paper treats the two-qubit flip as a witness. The projector onto an antisymmetric unit vector gives a negative trace pairing for this operator.",
+      "quantifiers": "For the same W there must exist a bipartite operator σ on the same finite product index type with both properties in the conjunct.",
+      "scope_and_credit": "The strict trace sign and existential quantifier follow § II B, p. 3, which asks for σ ≥ 0 with a negative trace pairing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = n the first branch is allowed, and the other branch may independently hold. Rank m is positive on the witness domain.",
+      "clause": "kernel-second-trace",
+      "conclusion": "The kernel equation is matrix-vector multiplication equal to zero. The coefficient matrix must have rank m, the maximum in this dimension ordering.",
+      "definitions": "trTwo sums over the second factor. Its Kronecker product with the n-dimensional identity restores the original factor order and matrix size.",
+      "dependencies": "The formula uses the local second partial trace, Mathlib Kronecker products and the local coefficient-matrix rank, as defined in Target.lean.",
+      "hypotheses": "The first alternative requires m ≤ n. Witnesshood is supplied by the enclosing implication, so the local definition simply describes the test.",
+      "nonvacuity": "At m = n = 2 the fixed upstream witness satisfies this branch by its kernel vector of coefficient-matrix rank two.",
+      "quantifiers": "When m ≤ n, existence ranges over vectors v in the complex product space. One vector must simultaneously meet the kernel and rank conditions.",
+      "scope_and_credit": "The test comes from Theorem 2 (i), § III A, p. 8. The source uses this test to imply optimality, which is separate from the question of equivalence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = m this branch is permitted, including when both tests hold. The disjunction requires at least one successful branch.",
+      "clause": "kernel-first-trace",
+      "conclusion": "The kernel of W plus the embedded first partial trace must contain a vector with Schmidt rank n, the smaller dimension of this branch.",
+      "definitions": "trOne sums over the first factor. Tensoring the m-dimensional identity on the left of this partial trace preserves the order of the product factors.",
+      "dependencies": "The local first partial trace supplies the right matrix factor. Mathlib supplies the identity and the Kronecker product in the product basis.",
+      "hypotheses": "The comparison n ≤ m is inside the second alternative and corresponds to m ≥ n in the source. The witness premise continues to apply.",
+      "nonvacuity": "For the two-qubit flip, trOne is the identity and the antisymmetric unit vector has Schmidt rank two and lies in the kernel of the flip plus the identity.",
+      "quantifiers": "When n ≤ m, there must exist a product-space vector v with both the stated kernel equation and Schmidt rank n.",
+      "scope_and_credit": "Theorem 2 (ii), § III A, p. 8 gives the first-factor partial-trace test. Both of the authors’ alternatives belong to the kernel criterion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formulas remain defined for empty indices. Such cases fail the witness guard, which leaves only positive dimensions in the criteria.",
+      "clause": "partial-traces-and-rank",
+      "conclusion": "trTwo acts on the first factor and trOne on the second. The rank of the rectangular coefficient matrix is the vector’s Schmidt rank.",
+      "definitions": "The second trace fixes first indices a,c and sums the repeated second index b. The first trace fixes second indices b,d and sums the repeated first index a.",
+      "dependencies": "Matrix.of forms the rectangular coefficient matrix and Matrix.rank supplies its rank. The implicit finite sums have the same factor order as the paper.",
+      "hypotheses": "The product basis fixes the indexing of W and v. The definition of coefficient-matrix rank applies to all vectors appearing in either alternative.",
+      "nonvacuity": "The coefficient matrix of a product vector has rank at most one, while the standard two-qubit maximally entangled vector has rank two.",
+      "quantifiers": "For any bipartite W, a partial trace sums over all basis indices of the traced-out factor. For each vector, rank uses its entire coefficient matrix.",
+      "scope_and_credit": "See § II A, p. 2 for the partial trace convention, which Theorem 2 uses, and Remark 3(i), p. 8 for the coefficient-matrix rank convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When m = n, both families are bases. With unequal dimensions the smaller family is a basis of its factor and the larger factor has an orthonormal family of size d.",
+      "clause": "maximal-entanglement",
+      "conclusion": "The expansion gives unit norm and Schmidt rank d with equal coefficients. Conversely a maximally entangled unit vector has such a Schmidt expansion.",
+      "definitions": "Each tensor term is multiplied by (min(m,n)) raised to −1/2. The product of the two orthonormal families gives orthonormal summands before scaling.",
+      "dependencies": "WithLp.toLp supplies the Euclidean inner product for Orthonormal. Real.rpow and coercion to ℂ implement the common Schmidt coefficient.",
+      "hypotheses": "The outer witness guard forces positive dimensions, so the common coefficient is defined with positive base and all d coefficients are nonzero.",
+      "nonvacuity": "One can choose the first d standard basis vectors in each factor to obtain such a vector in any pair of positive dimensions.",
+      "quantifiers": "For a given Ω, the definition requires an orthonormal family in each factor indexed by the same min(m,n), with the stated expansion.",
+      "scope_and_credit": "The definition follows Corollary 2 and the Schmidt expansion in its proof, § III A, p. 9. The smaller dimension is denoted d in the README.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = n the denominator is their common value, and in the rectangular case it is the number of terms in the expansion.",
+      "clause": "trace-saturation",
+      "conclusion": "The criterion is attainment of the bound in (11), so the displayed relation is equality to minus the trace divided by min(m,n).",
+      "definitions": "star Ω dotted with W *ᵥ Ω denotes the Hermitian expectation. W.trace is the ordinary matrix trace and the denominator is the smaller dimension.",
+      "dependencies": "The trace criterion calls the local maximal-entanglement predicate and uses Mathlib matrix-vector multiplication, trace and complex division.",
+      "hypotheses": "The witness guard and the equal-coefficient unit-vector condition are in force. The witness guard ensures the denominator is positive.",
+      "nonvacuity": "The source gives equality examples, including the reduction witness discussed immediately after Corollary 2 on p. 9.",
+      "quantifiers": "The trace criterion is existential in Ω for the given W. Its equality is evaluated on the very vector that satisfies maximallyEntangled.",
+      "scope_and_credit": "Corollary 2, Eq. (11), and its proof on p. 9 give the equality test and the implication to the kernel criterion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The ordered disjunction preserves both equal-dimension choices. The two-qubit upstream witness lies in this shared equal-dimension case.",
+      "clause": "equivalence-and-direction",
+      "conclusion": "The biconditional includes trace ⇒ kernel, established in the source, and kernel ⇒ trace, the converse marked with a question mark in Fig. 2.",
+      "definitions": "The two sides are the disjunctive kernel test of Theorem 2 and attainment of the trace bound of Corollary 2 on a maximally entangled vector.",
+      "dependencies": "For the known implication, Corollary 1 gives the positive semidefinite shifted operator and Corollary 2 turns equality into a full-rank kernel vector.",
+      "hypotheses": "The target invokes only the witness premise before asserting the biconditional. Both criterion predicates are compared on that same W.",
+      "nonvacuity": "The two-qubit upstream witness satisfies the kernel side and fails the trace side. A universal biconditional would force the failed side.",
+      "quantifiers": "The “all witnesses” in the final sentence ranges over the same dimensions and operators as the opening universal proposition.",
+      "scope_and_credit": "The authors asked the equivalence in § IV after proving trace ⇒ kernel. TrureTuring’s pinned result refutes the universal biconditional with its two-qubit witness.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3dcc6e58484f09d2cb29a8e90cae8a4b5665ec874481c10479e3f82bdc0828e5",
+  "repository": "lean4human/L4H-20261210-023642-1983-VomEndeCichyWitnessKernelTraceCriteria",
+  "reviewer_operation": "site-review-lkJgjOSkqwyxUowQZpB4T8YfVn7WrXE0PgfxTC5ZbMo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The exact frozen README clauses cover the finite complex tensor product, the universal witness premise and both of its parts, both dimension-ordered kernel tests with partial traces and coefficient-matrix rank, the normalized maximally entangled expansion, and attainment of Eq. (11). The final biconditional captures the paper’s § IV question and retains the implication already proved in Corollary 2. Each test concerns the same operator.",
+  "source_digest": "a37641938d7f3aa12379a4eb801510248941dd65132600e86827e8cfcd99d3b1",
+  "target_id": "proposition"
+}
