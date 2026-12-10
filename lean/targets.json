@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-023642-1983-VomEndeCichyWitnessKernelTraceCriteria",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every bipartite entanglement witness $W$ on $\\mathbb{C}^m\\otimes\\mathbb{C}^n$, are the kernel criterion of Theorem 2 and the trace criterion of Corollary 2 equivalent?\n\nThe **kernel criterion** holds when at least one of the following conditions is satisfied.\n\n- $m\\le n$ and the kernel of $W+\\operatorname{tr}_2(W)\\otimes I_n$ contains a vector of Schmidt rank $m$.\n- $n\\le m$ and the kernel of $W+I_m\\otimes\\operatorname{tr}_1(W)$ contains a vector of Schmidt rank $n$.\n\nHere $\\operatorname{tr}_i$ traces out the $i$th factor, and $I_m$ and $I_n$ are identity operators on the first and second factors. The Schmidt rank of a vector is the rank of its coefficient matrix in product bases.\n\nThe **trace criterion** holds if there is a maximally entangled unit vector $\\Omega$ such that\n$$\n\\langle\\Omega,W\\Omega\\rangle=-\\frac{\\operatorname{tr}(W)}{\\min(m,n)}.\n$$\nWriting $d=\\min(m,n)$, maximal entanglement means that $\\Omega=d^{-1/2}\\sum_{j=1}^d u_j\\otimes v_j$ for orthonormal families $(u_j)_{j=1}^d$ and $(v_j)_{j=1}^d$ in the two factors. The proof of Corollary 2 gives the implication from the trace criterion to the kernel criterion. The question asks whether the converse holds for all witnesses.",
+          "title": "Equivalence of the kernel and trace criteria for entanglement witness optimality",
+          "value": "The question determines whether two sufficient tests for optimality apply to the same bipartite witnesses."
+        },
+        "zh": {
+          "statement": "对于 $\\mathbb{C}^m\\otimes\\mathbb{C}^n$ 上的每个二体纠缠见证算子 $W$，定理 2 的核判据与推论 2 的迹判据是否等价？\n\n以下两项中至少有一项满足时，**核判据**成立。\n\n- $m\\le n$，且 $W+\\operatorname{tr}_2(W)\\otimes I_n$ 的核含有 Schmidt 秩为 $m$ 的向量。\n- $n\\le m$，且 $W+I_m\\otimes\\operatorname{tr}_1(W)$ 的核含有 Schmidt 秩为 $n$ 的向量。\n\n这里 $\\operatorname{tr}_i$ 表示对第 $i$ 个因子取偏迹，$I_m$ 和 $I_n$ 分别是两个因子上的恒等算子。Schmidt 秩是向量在乘积基下的系数矩阵的秩。\n\n若存在极大纠缠单位向量 $\\Omega$ 使得\n$$\n\\langle\\Omega,W\\Omega\\rangle=-\\frac{\\operatorname{tr}(W)}{\\min(m,n)},\n$$\n则**迹判据**成立。记 $d=\\min(m,n)$。极大纠缠是指 $\\Omega=d^{-1/2}\\sum_{j=1}^d u_j\\otimes v_j$，其中 $(u_j)_{j=1}^d$ 和 $(v_j)_{j=1}^d$ 分别是两个因子中的标准正交向量族。推论 2 的证明给出了由迹判据推出核判据的方向。原题问反向蕴含是否对所有见证算子成立。",
+          "title": "纠缠见证算子最优性的核判据与迹判据是否等价",
+          "value": "原题考察两种最优性充分判据所能识别的二体纠缠见证算子是否完全相同。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Frederik vom Ende",
+          "Simon Cichy"
+        ],
+        "locator": "§ IV, second follow-up question, p. 12. See Fig. 2 (a), p. 5, Theorem 2 (i)–(ii), p. 8, and Corollary 2, p. 9, Eq. (11).",
+        "path": "README.md",
+        "prior_credit": "Frederik vom Ende and Simon Cichy proved the implication from the trace criterion to the kernel criterion in the proof of Corollary 2 and asked about equivalence in § IV. The cited TrureTuring declaration refutes the universal equivalence with a two-qubit witness that satisfies the kernel criterion and fails the trace criterion.",
+        "revision": "713dae88a52985c73ea1bbf2eb2b02f3cbf59381",
+        "sha256": "a37641938d7f3aa12379a4eb801510248941dd65132600e86827e8cfcd99d3b1"
+      },
+      "state": "preparing",
+      "target_digest": "c7308c81e7c8b25d8d177a96b857e8248debfe9038f3bd1930f7c85f6d21fd27"
+    }
+  }
 }
