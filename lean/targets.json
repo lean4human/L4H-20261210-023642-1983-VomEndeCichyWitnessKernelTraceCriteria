@@ -24,6 +24,30 @@
           "value": "原题考察两种最优性充分判据所能识别的二体纠缠见证算子是否完全相同。"
         }
       },
+      "review": {
+        "boundary_cases": "The witness premise excludes zero-dimensional factors through the strict trace inequality. A one-dimensional factor makes every vector a product vector and thus excludes witnesses as well. Equal positive dimensions permit both ordered tests.",
+        "correspondence": {
+          "conclusion": "The kernel disjunction and the existence of a maximally entangled vector attaining Eq. (11) are asserted to be equivalent on every witness.",
+          "correspondence": "The ordered branches in Theorem 2 match the two Lean alternatives. The normalized expansion in Corollary 2 matches the orthonormal families, and Eq. (11) at equality matches the negated trace quotient.",
+          "definitions": "The witness definition comes from § II B. Partial traces act on the complementary factors, Schmidt rank is coefficient-matrix rank, and equal coefficients in a normalized Schmidt expansion define the trace test vector.",
+          "hypotheses": "For each finite bipartite operator, the only outer premise is witnesshood. It comprises nonnegative real expectation on every product vector and a strictly negative trace pairing with some positive semidefinite operator.",
+          "reviewer": "site-review-lkJgjOSkqwyxUowQZpB4T8YfVn7WrXE0PgfxTC5ZbMo",
+          "scope": "The paper proves trace ⇒ kernel and asks about equivalence in § IV. The target states both directions on the original domain. The other follow-up questions concern distinct propositions.",
+          "source_statement": "The second follow-up question in § IV of arXiv:2505.15615v2 asks whether the trace criterion of Corollary 2 is equivalent to the kernel criterion of Theorem 2."
+        },
+        "dependencies": "The frozen target imports Mathlib. Its finite matrix, complex order, partial-trace sums, rank and Euclidean orthonormal families implement the mathematical notions in the manuscript.",
+        "domains": "The types Fin m and Fin n index finite complex factors. Each W and detection operator is a square complex matrix indexed by the product of these two types.",
+        "evidence": {
+          "audit_sha256": "c7ca3f5909e691b574197d69880059af5bbe36c8a3900459590fb3f71ab4d6cb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3dcc6e58484f09d2cb29a8e90cae8a4b5665ec874481c10479e3f82bdc0828e5"
+        },
+        "nonvacuity": "The two-qubit flip in the source is an entanglement witness, and the distinct two-qubit witness in the pinned TrureTuring result separates the criteria.",
+        "preparer": "site-publication-713dae88a52985c73ea1bbf2eb2b02f3cbf59381",
+        "reviewer": "site-review-lkJgjOSkqwyxUowQZpB4T8YfVn7WrXE0PgfxTC5ZbMo",
+        "source_sha256": "a37641938d7f3aa12379a4eb801510248941dd65132600e86827e8cfcd99d3b1",
+        "target_digest": "c7308c81e7c8b25d8d177a96b857e8248debfe9038f3bd1930f7c85f6d21fd27"
+      },
       "source": {
         "authors": [
           "Frederik vom Ende",
@@ -35,7 +59,7 @@
         "revision": "713dae88a52985c73ea1bbf2eb2b02f3cbf59381",
         "sha256": "a37641938d7f3aa12379a4eb801510248941dd65132600e86827e8cfcd99d3b1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c7308c81e7c8b25d8d177a96b857e8248debfe9038f3bd1930f7c85f6d21fd27"
     }
   }
